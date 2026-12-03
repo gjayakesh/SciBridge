@@ -85,3 +85,25 @@ python3 -m http.server 8080
 Footer → "Admin Login", or go straight to `admin-login.html`. Demo
 credentials are shown right on that screen — same caveat as before: this is
 a UI-level gate, not real security, since there's no backend to enforce it.
+
+## Running locally
+
+No build step. From the repo root:
+
+```
+npx serve .        # or: python -m http.server 8000
+```
+
+Then open the printed URL. Outside the Claude.ai artifact environment the app
+falls back to the browser's `localStorage`/`sessionStorage`, so data stays in
+your own browser.
+
+## Checks
+
+```
+node scripts/check.js
+```
+
+Verifies JavaScript syntax and that every local page/script/stylesheet
+reference resolves. Runs in CI on every push and pull request. The site is
+deployed to GitHub Pages by `.github/workflows/main.yml`.
